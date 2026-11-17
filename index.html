@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Fabian World</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:#69cdf5;
+    font-family:'Nunito',sans-serif;
+    color:#26344c;
+    overflow-x:hidden;
+}
+
+.sky{
+    min-height:100vh;
+    padding:25px 6% 0;
+    background:linear-gradient(#69cdf5,#b8edff);
+    position:relative;
+    overflow:hidden;
+}
+
+.cloud{
+    position:absolute;
+    font-size:65px;
+    animation:float 5s infinite ease-in-out;
+}
+.c1{top:120px;left:5%}
+.c2{top:260px;right:7%;animation-delay:1s}
+.c3{top:35px;right:35%;animation-delay:2s}
+
+@keyframes float{
+    50%{transform:translateY(-15px)}
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.logo{
+    font-family:'Press Start 2P';
+    font-size:12px;
+    color:white;
+    text-shadow:3px 3px #3156a5;
+}
+
+.status{
+    background:white;
+    border:3px solid #26344c;
+    padding:11px;
+    box-shadow:4px 4px #26344c;
+    font-family:'Press Start 2P';
+    font-size:8px;
+}
+
+.hero{
+    text-align:center;
+    padding:85px 10px 55px;
+    position:relative;
+    z-index:1;
+}
+
+.hero small{
+    font-family:'Press Start 2P';
+    color:white;
+    font-size:10px;
+    text-shadow:2px 2px #3156a5;
+}
+
+.hero h1{
+    font-family:'Press Start 2P';
+    font-size:clamp(27px,6vw,57px);
+    line-height:1.6;
+    color:white;
+    text-shadow:5px 5px #3156a5;
+    margin:25px 0;
+}
+
+.hero h1 span{color:#ffe13d}
+
+.hero p{
+    max-width:520px;
+    margin:auto;
+    color:#315078;
+    font-size:15px;
+    font-weight:800;
+    line-height:1.8;
+}
+
+.start{
+    display:inline-block;
+    margin-top:28px;
+    padding:16px 20px;
+    background:#ffcb36;
+    border:3px solid #26344c;
+    box-shadow:5px 5px #26344c;
+    color:#26344c;
+    text-decoration:none;
+    font-family:'Press Start 2P';
+    font-size:10px;
+    transition:.2s;
+}
+
+.start:hover{
+    transform:translate(3px,3px);
+    box-shadow:2px 2px #26344c;
+}
+
+.coins{
+    text-align:center;
+    font-size:28px;
+    letter-spacing:35px;
+    margin:15px 0 40px;
+    animation:jump 1.5s infinite ease-in-out;
+}
+
+@keyframes jump{
+    50%{transform:translateY(-12px)}
+}
+
+.heading{
+    text-align:center;
+    font-family:'Press Start 2P';
+    color:white;
+    text-shadow:3px 3px #3156a5;
+    font-size:13px;
+    margin:25px 0 30px;
+}
+
+.levels{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    position:relative;
+    z-index:2;
+}
+
+.level{
+    background:white;
+    border:4px solid #26344c;
+    box-shadow:7px 7px #26344c;
+    padding:25px 17px;
+    text-align:center;
+    text-decoration:none;
+    color:#26344c;
+    transition:.25s;
+}
+
+.level:hover{
+    transform:translateY(-9px);
+    box-shadow:7px 16px #26344c;
+}
+
+.number{
+    font-family:'Press Start 2P';
+    font-size:9px;
+    color:#e85c42;
+    margin-bottom:20px;
+}
+
+.block{
+    width:65px;
+    height:65px;
+    margin:auto auto 20px;
+    display:grid;
+    place-items:center;
+    background:#ffca35;
+    border:4px solid #98621d;
+    box-shadow:inset -5px -5px #d38b21;
+    color:white;
+    font-family:'Press Start 2P';
+    font-size:27px;
+}
+
+.level:nth-child(2) .block{
+    background:#e65a4d;
+    border-color:#9d3027;
+    box-shadow:inset -5px -5px #b63b30;
+}
+
+.level:nth-child(3) .block{
+    background:#58b9ed;
+    border-color:#2875a6;
+    box-shadow:inset -5px -5px #318bc0;
+}
+
+.level h2{
+    font-size:20px;
+    font-weight:900;
+    margin-bottom:9px;
+}
+
+.level p{
+    color:#778096;
+    font-size:13px;
+    min-height:42px;
+    line-height:1.6;
+}
+
+.play{
+    display:block;
+    margin-top:20px;
+    background:#48bd61;
+    color:white;
+    border:3px solid #287c3b;
+    padding:13px 8px;
+    font-family:'Press Start 2P';
+    font-size:9px;
+}
+
+.character{
+    text-align:center;
+    font-size:45px;
+    margin:55px 0 20px;
+    animation:walk 1s infinite alternate;
+}
+
+@keyframes walk{
+    to{transform:translateY(-10px)}
+}
+
+.ground{
+    height:45px;
+    background:#50bb48;
+    border-top:9px solid #277b35;
+    margin:0 -7%;
+    position:relative;
+}
+
+.ground:after{
+    content:"";
+    position:absolute;
+    top:9px;
+    width:100%;
+    height:36px;
+    background:repeating-linear-gradient(
+        90deg,#a46b36 0 35px,#87522d 35px 39px
+    );
+}
+
+footer{
+    background:#26344c;
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+    font-family:'Press Start 2P';
+    font-size:8px;
+    line-height:2.5;
+}
+
+@media(max-width:700px){
+    .levels{grid-template-columns:1fr}
+    .hero{padding:75px 5px 45px}
+    .hero h1{font-size:29px}
+    .cloud{font-size:40px}
+    .status{font-size:7px}
+    .logo{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">☁️</div>
+<div class="cloud c3">☁️</div>
+
+<nav>
+    <div class="logo">FABIAN WORLD</div>
+    <div class="status">WORLD 1-1</div>
+</nav>
+
+<header class="hero">
+    <small>WELCOME PLAYER!</small>
+
+    <h1>SUPER<br><span>FABIAN</span><br>WORLD</h1>
+
+    <p>
+        Setiap perjalanan punya levelnya sendiri.
+        Selamat datang di dunia Fabian.
+        Pilih level dan temukan setiap ceritanya!
+    </p>
+
+    <a href="#levels" class="start">▶ START GAME</a>
+</header>
+
+<div class="coins">🪙 ⭐ 🪙</div>
+
+<h2 class="heading" id="levels">
+    SELECT YOUR LEVEL
+</h2>
+
+<section class="levels">
+
+<a class="level"
+href="https://canva.link/77b3cgp9girdez9"
+target="_blank" rel="noopener noreferrer">
+    <div class="number">LEVEL 01</div>
+    <div class="block">?</div>
+    <h2>Job Letter</h2>
+    <p>Surat Lamaran Pekerjaan</p>
+    <span class="play">PLAY ↗</span>
+</a>
+
+<a class="level"
+href="https://okta59-hakimm.github.io/Fabian2/"
+target="_blank" rel="noopener noreferrer">
+    <div class="number">LEVEL 02</div>
+    <div class="block">★</div>
+    <h2>CV Website</h2>
+    <p>Jelajahi profil dan perjalanan pribadi.</p>
+    <span class="play">PLAY ↗</span>
+</a>
+
+<a class="level"
+href="https://canva.link/kfm2fgqtnnmsego"
+target="_blank" rel="noopener noreferrer">
+    <div class="number">LEVEL 03</div>
+    <div class="block">P</div>
+    <h2>CV PowerPoint</h2>
+    <p>Kenali identitas melalui presentasi.</p>
+    <span class="play">PLAY ↗</span>
+</a>
+
+</section>
+
+<div class="character">🍄 🏃</div>
+
+<div class="ground"></div>
+
+</div>
+
+<footer>
+    © 2026 FABIAN WORLD<br>
+    THANKS FOR PLAYING!
+</footer>
+
+</body>
+</html>
