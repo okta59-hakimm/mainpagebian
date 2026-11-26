@@ -1,381 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fabian World | Halaman Utama</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
+<title>Halaman Utama | Fabian World</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    font-family: 'Outfit', sans-serif;
-    color: #fff1dc;
-    background: linear-gradient(160deg,
-        #472719, #814321 50%, #d28a46);
-    overflow-x: hidden;
-}
-
-/* BACKGROUND */
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 80% 15%,
-        rgba(255,196,112,.35), transparent 25%),
-        linear-gradient(160deg,
-        #482719, #884720 55%, #d69a50);
-}
-
-.sun {
-    position: absolute;
-    width: 145px;
-    height: 145px;
-    border-radius: 50%;
-    background: #ffdf9b;
-    top: 9%;
-    right: 12%;
-    box-shadow: 0 0 80px 25px rgba(255,173,83,.35);
-    animation: glow 5s infinite alternate;
-}
-
-@keyframes glow {
-    to { transform: scale(1.08); }
-}
-
-.dune {
-    position: absolute;
-    width: 120%;
-    height: 230px;
-    bottom: -130px;
-    border-radius: 50% 50% 0 0;
-    background: #b8753e;
-}
-
-.dune.one {
-    left: -35%;
-}
-
-.dune.two {
-    right: -50%;
-    bottom: -170px;
-    background: #d49a53;
-}
-
-/* DUST */
-.dust {
-    position: fixed;
-    width: 5px;
-    height: 5px;
-    background: #ffe1ac;
-    border-radius: 50%;
-    pointer-events: none;
-    opacity: 0;
-    animation: floatDust 13s linear infinite;
-}
-
-.d1 { left: 12%; animation-delay: 0s; }
-.d2 { left: 35%; animation-delay: 3s; }
-.d3 { left: 65%; animation-delay: 5s; }
-.d4 { left: 85%; animation-delay: 2s; }
-.d5 { left: 50%; animation-delay: 7s; }
-
-@keyframes floatDust {
-    0% {
-        transform: translateY(100vh) translateX(0);
-        opacity: 0;
-    }
-    30% { opacity: .6; }
-    100% {
-        transform: translateY(-100px) translateX(70px);
-        opacity: 0;
-    }
-}
-
-/* MAIN */
-main {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 45px 18px;
-}
-
-.container {
-    width: 100%;
-    max-width: 620px;
-    padding: 48px 35px;
-    text-align: center;
-
-    background: rgba(65,34,20,.43);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    border: 1px solid rgba(255,232,198,.3);
-    border-radius: 38px;
-
-    box-shadow: 0 25px 70px rgba(40,18,8,.25);
-
-    animation: appear 1s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* HEADER */
-.icon {
-    width: 110px;
-    height: 110px;
-    margin: auto auto 25px;
-    display: grid;
-    place-items: center;
-    font-size: 49px;
-    border-radius: 50%;
-    background: linear-gradient(145deg,#ffe4ad,#e6a35b);
-    border: 5px solid #fff2dd;
-    box-shadow: 0 8px 30px rgba(0,0,0,.2);
-}
-
-.edition {
-    color: #ffd28d;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    margin-bottom: 17px;
-}
-
-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(34px, 7vw, 45px);
-    margin-bottom: 16px;
-}
-
-.description {
-    color: #f1d9bd;
-    font-size: 17px;
-    font-weight: 300;
-    line-height: 1.8;
-    margin-bottom: 32px;
-}
-
-/* DIVIDER */
-.divider {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 35px;
-    color: #ffd08b;
-    font-size: 22px;
-}
-
-.divider::before,
-.divider::after {
-    content: "";
-    width: 75px;
-    height: 1px;
-    background: rgba(255,220,174,.5);
-}
-
-/* BUTTONS */
-.links {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
-
-.link {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 19px 23px;
-    border-radius: 26px;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: 600;
-    color: white;
-    border: 1px solid rgba(255,255,255,.4);
-    box-shadow: 0 8px 20px rgba(40,20,10,.2);
-    transition: .3s ease;
-}
-
-.link:hover {
-    transform: translateY(-5px);
-    filter: brightness(1.12);
-    box-shadow: 0 14px 25px rgba(40,20,10,.3);
-}
-
-.link:nth-child(1) {
-    background: linear-gradient(110deg,#f5d6a2,#ef9e50);
-    color: #57351e;
-}
-
-.link:nth-child(2) {
-    background: linear-gradient(110deg,#e88c53,#c94e31);
-}
-
-.link:nth-child(3) {
-    background: linear-gradient(110deg,#a63b32,#741c27);
-}
-
-.number {
-    width: 43px;
-    height: 43px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: rgba(255,255,255,.25);
-}
-
-.link-name {
-    flex: 1;
-    text-align: left;
-}
-
-.arrow {
-    font-size: 27px;
-    transition: .3s;
-}
-
-.link:hover .arrow {
-    transform: translateX(6px);
-}
-
-/* FOOTER */
-footer {
-    margin-top: 43px;
-    color: #e8c7a2;
-    font-size: 14px;
-    line-height: 2;
-}
-
-footer span {
-    color: #ffd08b;
-}
-
-/* MOBILE */
-@media(max-width:480px) {
-    .container {
-        padding: 42px 22px;
-        border-radius: 32px;
-    }
-
-    .link {
-        padding: 17px 15px;
-        font-size: 16px;
-        border-radius: 23px;
-    }
-
-    .sun {
-        width: 95px;
-        height: 95px;
-    }
-
-    .description {
-        font-size: 15px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#fff0d9;--sand:#f3c98e;--orange:#e99a50;--brown:#57301d}
+body{min-height:100vh;font-family:'Outfit',sans-serif;color:var(--cream);background:#8c4b26;overflow-x:hidden}
+.background{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 78% 15%,rgba(255,194,109,.35),transparent 25%),linear-gradient(160deg,#512919 0%,#82421f 42%,#bd7138 75%,#e0a252 100%)}
+.sun{position:absolute;width:145px;height:145px;top:10%;right:12%;border-radius:50%;background:#ffdf9c;box-shadow:0 0 35px rgba(255,207,133,.8),0 0 90px rgba(255,165,75,.6),0 0 150px rgba(255,136,52,.3);animation:sunGlow 5s ease-in-out infinite alternate}
+@keyframes sunGlow{from{transform:scale(1);opacity:.85}to{transform:scale(1.08);opacity:1}}
+.dune{position:absolute;width:130%;height:240px;bottom:-130px;border-radius:50% 50% 0 0;background:#ad6737}
+.dune-one{left:-40%}.dune-two{right:-50%;bottom:-175px;background:#d18d48}
+.cracks{position:absolute;bottom:0;width:100%;height:220px;opacity:.25;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='130' viewBox='0 0 180 130'%3E%3Cg fill='none' stroke='%234a291b' stroke-width='2'%3E%3Cpath d='M15 0L30 28 18 46 42 67 30 92 48 130 M30 28L60 20 72 0 M42 67L75 57 88 80 110 72 M88 80L80 110 100 130 M110 72L126 44 150 40 180 20 M126 44L118 12 M150 40L164 70 180 80'/%3E%3C/g%3E%3C/svg%3E")}
+.dust{position:fixed;width:5px;height:5px;border-radius:50%;background:#ffe1ac;opacity:0;pointer-events:none;animation:dustMove 14s linear infinite}
+.d1{left:10%;animation-delay:0s}.d2{left:25%;animation-delay:3s}.d3{left:45%;animation-delay:6s}.d4{left:70%;animation-delay:2s}.d5{left:90%;animation-delay:5s}.d6{left:55%;animation-delay:8s}
+@keyframes dustMove{0%{transform:translate(0,100vh);opacity:0}25%{opacity:.6}75%{opacity:.4}100%{transform:translate(80px,-100px);opacity:0}}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:45px 18px}
+.container{width:100%;max-width:620px;padding:52px 35px;text-align:center;background:rgba(65,34,20,.43);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,232,198,.3);border-radius:40px;box-shadow:0 25px 70px rgba(40,18,8,.25),inset 0 1px 1px rgba(255,255,255,.1);animation:fadeIn 1s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.icon{width:112px;height:112px;margin:0 auto 25px;display:grid;place-items:center;font-size:49px;border-radius:50%;background:linear-gradient(145deg,#ffe4ad,#e6a35b);border:5px solid #fff2dd;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.edition{color:#ffd28d;font-size:14px;font-weight:700;letter-spacing:4px;margin-bottom:17px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(34px,7vw,45px);margin-bottom:16px;color:#fff2df}
+.description{color:#f1d9bd;font-size:17px;font-weight:300;line-height:1.8;margin-bottom:32px}
+.divider{display:flex;justify-content:center;align-items:center;gap:15px;margin-bottom:35px;color:#ffd08b;font-size:22px}
+.divider:before,.divider:after{content:"";width:75px;height:1px;background:rgba(255,220,174,.5)}
+.links{display:flex;flex-direction:column;gap:22px}
+.link{display:flex;align-items:center;gap:15px;padding:19px 23px;border-radius:26px;text-decoration:none;font-size:18px;font-weight:600;color:white;border:1px solid rgba(255,255,255,.4);box-shadow:0 8px 20px rgba(40,20,10,.2);transition:.3s ease}
+.link:hover{transform:translateY(-5px);filter:brightness(1.1);box-shadow:0 14px 25px rgba(40,20,10,.3)}
+.link:nth-child(1){background:linear-gradient(110deg,#f5d6a2,#ef9e50);color:#57351e}
+.link:nth-child(2){background:linear-gradient(110deg,#e88c53,#c94e31)}
+.link:nth-child(3){background:linear-gradient(110deg,#a63b32,#741c27)}
+.number{width:43px;height:43px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.25)}
+.link-name{flex:1;text-align:left}.arrow{font-size:27px;transition:.3s}
+.link:hover .arrow{transform:translateX(6px)}
+footer{margin-top:43px;color:#e8c7a2;font-size:14px;line-height:2}
+footer span{color:#ffd08b}
+@media(max-width:480px){.container{padding:42px 22px;border-radius:32px}.link{padding:17px 15px;font-size:16px;border-radius:23px}.sun{width:95px;height:95px}.description{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
 <div class="background">
-    <div class="sun"></div>
-    <div class="dune one"></div>
-    <div class="dune two"></div>
+  <div class="sun"></div>
+  <div class="dune dune-one"></div>
+  <div class="dune dune-two"></div>
+  <div class="cracks"></div>
 </div>
-
-<div class="dust d1"></div>
-<div class="dust d2"></div>
-<div class="dust d3"></div>
-<div class="dust d4"></div>
-<div class="dust d5"></div>
-
+<div class="dust d1"></div><div class="dust d2"></div><div class="dust d3"></div>
+<div class="dust d4"></div><div class="dust d5"></div><div class="dust d6"></div>
 <main>
 <section class="container">
-
-    <div class="icon">☀️</div>
-
-    <div class="edition">
-        ☀ DROUGHT EDITION ☀
-    </div>
-
-    <h1>Halaman Utama</h1>
-
-    <p class="description">
-        Muhammad Fabian Nurhakim —
-        Selamat datang di halaman utama.
-        Berikut adalah daftar surat lamaran
-        pekerjaan dan portofolio saya.
-    </p>
-
-    <div class="divider">
-        🏜️ ✦ 🌵
-    </div>
-
-    <div class="links">
-
-        <a class="link"
-        href="https://canva.link/77b3cgp9girdez9"
-        target="_blank" rel="noopener noreferrer">
-            <span class="number">1</span>
-            <span class="link-name">Surat Lamaran Pekerjaan</span>
-            <span class="arrow">→</span>
-        </a>
-
-        <a class="link"
-        href="https://okta59-hakimm.github.io/Fabian2/"
-        target="_blank" rel="noopener noreferrer">
-            <span class="number">2</span>
-            <span class="link-name">CV Website</span>
-            <span class="arrow">→</span>
-        </a>
-
-        <a class="link"
-        href="https://canva.link/kfm2fgqtnnmsego"
-        target="_blank" rel="noopener noreferrer">
-            <span class="number">3</span>
-            <span class="link-name">CV PPT</span>
-            <span class="arrow">→</span>
-        </a>
-
-    </div>
-
-    <footer>
-        © 2026 Muhammad Fabian Nurhakim
-        <br>
-        <span>☀ Desert • Drought • Survival ☀</span>
-    </footer>
-
+  <div class="icon">☀️</div>
+  <div class="edition">☀ DROUGHT EDITION ☀</div>
+  <h1>Halaman Utama</h1>
+  <p class="description">
+    Muhammad Fabian Nurhakim —<br>
+    Selamat datang di halaman utama.<br>
+    Berikut adalah daftar surat lamaran pekerjaan dan portofolio saya.
+  </p>
+  <div class="divider">🏜️ ✦ 🌵</div>
+  <div class="links">
+    <a class="link" href="https://canva.link/77b3cgp9girdez9" target="_blank" rel="noopener noreferrer">
+      <span class="number">1</span><span class="link-name">Surat Lamaran Pekerjaan</span><span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://okta59-hakimm.github.io/Fabian2/" target="_blank" rel="noopener noreferrer">
+      <span class="number">2</span><span class="link-name">CV Website</span><span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://canva.link/kfm2fgqtnnmsego" target="_blank" rel="noopener noreferrer">
+      <span class="number">3</span><span class="link-name">CV PPT</span><span class="arrow">→</span>
+    </a>
+  </div>
+  <footer>
+    © 2026 Muhammad Fabian Nurhakim<br>
+    <span>☀ Desert • Drought • Survival ☀</span>
+  </footer>
 </section>
 </main>
-
 </body>
 </html>
